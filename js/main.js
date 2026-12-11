@@ -1,0 +1,564 @@
+let quizContainer = document.querySelector("#quiz-container");
+let btnBack = document.querySelector(".back");
+let storyCards = document.querySelector(".storyCards");
+
+let questions = [
+  [
+    {
+      question: "في أي فترة زمنية وقعت معارك الملك نعرمر المذكورة في القصة؟",
+      answers: [
+        "2500–2400 قبل الميلاد",
+        "3150–3100 قبل الميلاد",
+        "2000–1900 قبل الميلاد",
+        "1500–1400 قبل الميلاد",
+      ],
+      correctAnswer: "3150–3100 قبل الميلاد",
+    },
+    {
+      question: "إلى كم مملكة كانت مصر منقسمة قبل توحيدها؟",
+      answers: ["مملكة واحدة", "ثلاث ممالك", "مملكتين", "أربع ممالك"],
+      correctAnswer: "مملكتين",
+    },
+    {
+      question: "ما اسما المملكتين اللتين انقسمت إليهما مصر؟",
+      answers: [
+        "مملكة الشرق ومملكة الغرب",
+        "المملكة الشمالية والمملكة الجنوبية",
+        "مملكة الدلتا ومملكة الصعيد",
+        "مملكة النيل ومملكة الصحراء",
+      ],
+      correctAnswer: "المملكة الشمالية والمملكة الجنوبية",
+    },
+    {
+      question: "ما لون التاج الذي كان يرتديه الملك نعرمر بصفته حاكم الجنوب؟",
+      answers: ["الأحمر", "الأزرق", "الذهبي", "الأبيض"],
+      correctAnswer: "الأبيض",
+    },
+    {
+      question: "ما لون التاج الذي كان يرتديه ملك الشمال؟",
+      answers: ["الأبيض", "الأحمر", "الأسود", "اﻷخضر"],
+      correctAnswer: "الأحمر",
+    },
+    {
+      question: "من الملك الذي سبقت محاولاته محاولات نعرمر في توحيد مصر؟",
+      answers: ["الملك خوفو", "الملك أحمس", "الملك العقرب", "الملك زوسر"],
+      correctAnswer: "الملك العقرب",
+    },
+    {
+      question:
+        "ما الدلالة التاريخية لارتداء الملك نعرمر التاجين الأبيض والأحمر معًا؟",
+      answers: [
+        "انتصاره في معركة واحدة فقط.",
+        "توليه حكم المملكة الجنوبية وحدها.",
+        "توحيد المملكتين الشمالية والجنوبية تحت حكم واحد.",
+        "انتقاله من الحكم الملكي إلى الحكم الديني.",
+      ],
+      correctAnswer: "توحيد المملكتين الشمالية والجنوبية تحت حكم واحد.",
+    },
+    {
+      question: "لماذا يُعد توحيد نعرمر لمصر نقطة تحول مهمة في تاريخها؟",
+      answers: [
+        "لأنه أنهى استخدام الكتابة الهيروغليفية.",
+        "لأنه وضع أساس الحكم الموحد وبداية عصر الأسرات.",
+        "لأنه نقل المصريين إلى الصحراء.",
+        "لأنه جعل مصر جزءًا من مملكة أجنبية.",
+      ],
+      correctAnswer: "لأنه وضع أساس الحكم الموحد وبداية عصر الأسرات.",
+    },
+    {
+      question: "ما الهدية التي كان آدم يتمنى الحصول عليها من والده؟",
+      answers: [
+        "هاتف جديد",
+        "سماعة جديدة",
+        "جهاز نينتندو سويتش 2",
+        "حاسوب جديد",
+      ],
+      correctAnswer: "جهاز نينتندو سويتش 2",
+    },
+    {
+      question: "لماذا لم يستطع دفتر إعادة آدم إلى زمنه مباشرة؟",
+      answers: [
+        "لأنه فقد قدراته السحرية",
+        "لأن قوانينه تشترط الوصول إلى نقطة زمنية مستقرة",
+        "لأنه لم يكن يعرف زمن آدم",
+        "لأن آدم رفض العودة",
+      ],
+      correctAnswer: "لأن قوانينه تشترط الوصول إلى نقطة زمنية مستقرة",
+    },
+  ],
+
+  [
+    // أولًا: 8 أسئلة تاريخية
+    {
+      question: "في أي فترة زمنية تدور أحداث القصة؟",
+      answers: [
+        "منتصف القرن السادس والعشرين قبل الميلاد",
+        "منتصف القرن الخامس والعشرين قبل الميلاد",
+        "منتصف القرن السابع والعشرين قبل الميلاد",
+        "منتصف القرن الرابع والعشرين قبل الميلاد",
+      ],
+      correctAnswer: "منتصف القرن السادس والعشرين قبل الميلاد",
+    },
+    {
+      question: "في أي منطقة بُني الهرم الأكبر؟",
+      answers: ["هضبة سقارة", "هضبة الجيزة", "وادي الملوك", "منطقة أبيدوس"],
+      correctAnswer: "هضبة الجيزة",
+    },
+    {
+      question: "إلى أي مدينة قديمة كانت تتبع جبانة الجيزة؟",
+      answers: ["طيبة", "أبيدوس", "منف", "تل العمارنة"],
+      correctAnswer: "منف",
+    },
+    {
+      question: "بماذا يُصنَّف الهرم الأكبر ضمن عجائب العالم القديم؟",
+      answers: [
+        "إحدى عجائب الدنيا السبع",
+        "إحدى عجائب العالم الحديث",
+        "أحد المعابد السبعة الكبرى",
+        "أحد قصور ملوك مصر",
+      ],
+      correctAnswer: "إحدى عجائب الدنيا السبع",
+    },
+    {
+      question: "ما نوع الحجر الذي استُخدم في بناء معظم جسم الهرم الأكبر؟",
+      answers: [
+        "الجرانيت الأحمر",
+        "الحجر الجيري المحلي",
+        "الحجر الرملي",
+        "الحجر الجيري الأبيض من طرة",
+      ],
+      correctAnswer: "الحجر الجيري المحلي",
+    },
+    {
+      question: "من أين أُحضر الحجر الجيري الأبيض المستخدم في كساء الهرم؟",
+      answers: ["أسوان", "الجيزة", "طرة", "الإسكندرية"],
+      correctAnswer: "طرة",
+    },
+    {
+      question: "من أين أُحضر الجرانيت الأحمر المستخدم في بعض أجزاء الهرم؟",
+      answers: ["منف", "أسوان", "طرة", "الدلتا"],
+      correctAnswer: "أسوان",
+    },
+    {
+      question: "ما الغرض الأساسي من بناء الهرم الأكبر في عهد الملك خوفو؟",
+      answers: [
+        "أن يكون حصنًا عسكريًا",
+        "أن يكون مقرًا للحكم",
+        "أن يكون مقبرة ملكية",
+        "أن يكون معبدًا مخصصًا للتعليم",
+      ],
+      correctAnswer: "أن يكون مقبرة ملكية",
+    },
+
+    // ثانيًا: سؤالان عن أحداث القصة
+    {
+      question: "ما المشروع المدرسي الذي كان آدم يحاول إنجازه في بداية القصة؟",
+      answers: [
+        "لعبة إلكترونية",
+        "تطبيق للتعلّم الذاتي وحساب الدرجات",
+        "موقع عن الحضارة المصرية",
+        "برنامج لتحرير الصور",
+      ],
+      correctAnswer: "تطبيق للتعلّم الذاتي وحساب الدرجات",
+    },
+    {
+      question: "ما السبب الذي اكتشفه آدم وراء عدم عمل مشروعه في النهاية؟",
+      answers: [
+        "وجود خطأ في تصميم الصفحة",
+        "عدم وجود اتصال بالإنترنت",
+        "استخدام إصدار قديم من الأداة الأساسية",
+        "حذف جميع ملفات المشروع",
+      ],
+      correctAnswer: "استخدام إصدار قديم من الأداة الأساسية",
+    },
+  ],
+];
+
+if (btnBack) {
+  window.addEventListener("scroll", function () {
+    if (scrollY >= 1000) {
+      btnBack.classList.remove("hidden");
+    } else {
+      btnBack.classList.add("hidden");
+    }
+  });
+
+  btnBack.addEventListener("click", function () {
+    scrollTo({
+      left: 0,
+      top: 0,
+      behavior: "smooth",
+    });
+  });
+
+  btnBack.classList.toggle("hidden", scrollY < 500);
+}
+
+if (quizContainer) {
+  let quiz = document.querySelector(".quiz");
+  let questionContainer = document.createElement("section");
+  questionContainer.classList.add("questioncontainer");
+  quizContainer.appendChild(questionContainer);
+
+  let currentQuiz = Number(quiz.dataset.quiz);
+  let progressKey = `progress${currentQuiz}`;
+
+  let currentQuestion = 0;
+
+  // خلط عناصر المصفوفة
+  function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+      let j = Math.floor(Math.random() * (i + 1));
+
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+
+    return array;
+  }
+
+  // إنشاء نسخة عشوائية من الأسئلة والاختيارات
+  function prepareQuiz() {
+    return questions.map((quiz) =>
+      shuffleArray([...quiz]).map((question) => ({
+        ...question,
+        answers: shuffleArray([...question.answers]),
+      })),
+    );
+  }
+
+  let shuffledQuestions = prepareQuiz();
+
+  function showQuestion() {
+    questionContainer.innerHTML = "";
+    response.innerHTML = "";
+    response.classList.add("response-hidden");
+    response.classList.remove("response-correct", "response-wrong");
+
+    let questionTitle = document.createElement("h2");
+    questionTitle.classList.add("questiontitle");
+
+    questionTitle.textContent = `${currentQuestion + 1}. ${shuffledQuestions[currentQuiz][currentQuestion].question}`;
+
+    questionContainer.appendChild(questionTitle);
+
+    let answersContainer = document.createElement("section");
+    answersContainer.classList.add("answerscontainer");
+
+    shuffledQuestions[currentQuiz][currentQuestion].answers.forEach(
+      function (answer) {
+        let answerElement = document.createElement("section");
+        answerElement.classList.add("answerelement");
+
+        let answersInput = document.createElement("input");
+        answersInput.setAttribute("type", "radio");
+        answersInput.setAttribute("name", "answer");
+        answersInput.setAttribute("id", answer);
+        answersInput.setAttribute("value", answer);
+
+        if (
+          answerChecked &&
+          answersInput.value === userAnswers[currentQuestion]
+        ) {
+          answersInput.checked = true;
+          answersInput.disabled = true;
+        }
+
+        let answerLabel = document.createElement("label");
+        answerLabel.textContent = answer;
+        answerLabel.setAttribute("for", answer);
+
+        answerElement.appendChild(answersInput);
+        answerElement.appendChild(answerLabel);
+
+        answersContainer.appendChild(answerElement);
+      },
+    );
+
+    if (answerChecked) {
+      response.classList.remove("response-hidden");
+
+      if (
+        userAnswers[currentQuestion] ===
+        shuffledQuestions[currentQuiz][currentQuestion].correctAnswer
+      ) {
+        response.innerHTML = `إجابتك صحيحة <i class="fa-solid fa-circle-check"></i>`;
+        response.classList.add("response-correct");
+      } else {
+        response.innerHTML = `إجابتك خاطئة <i class="fa-solid fa-circle-xmark"></i>`;
+        response.classList.add("response-wrong");
+      }
+
+      if (response.parentElement == null) {
+        btnContainer.insertBefore(response, nxtbtn);
+      }
+    }
+
+    questionContainer.appendChild(answersContainer);
+
+    if (currentQuestion === shuffledQuestions[currentQuiz].length - 1) {
+      nxtbtn.innerHTML = `عرض النتائج <i class="fa-solid fa-square-poll-vertical"></i>`;
+    } else {
+      nxtbtn.innerHTML = `التالي <i class="fa-solid fa-circle-arrow-left"></i>`;
+    }
+  }
+
+  let btnContainer = document.createElement("section");
+  btnContainer.classList.add("btnContainer");
+  quizContainer.appendChild(btnContainer);
+
+  let checkbtn = document.createElement("button");
+  checkbtn.textContent = "تأكد من الإجابة";
+  checkbtn.classList.add("btn", "btn-success");
+  btnContainer.appendChild(checkbtn);
+
+  let correctAnswers = 0;
+  let answerChecked = false;
+
+  let userAnswers = [];
+
+  let finished = false;
+
+  let nxtbtn = document.createElement("button");
+  nxtbtn.innerHTML = `التالي <i class="fa-solid fa-circle-arrow-left"></i>`;
+  nxtbtn.classList.add("btn", "btn-primary");
+  btnContainer.appendChild(nxtbtn);
+
+  let restartBtn = document.createElement("button");
+  restartBtn.textContent = "إعادة الاختبار";
+  restartBtn.classList.add("btn", "btn-primary", "hidden");
+  btnContainer.appendChild(restartBtn);
+
+  let response = document.createElement("p");
+  response.classList.add("response");
+
+  function saveProgress() {
+    let progress = JSON.stringify({
+      currentQuestion: currentQuestion,
+      answerChecked: answerChecked,
+      questions: shuffledQuestions[currentQuiz],
+      userAnswers: userAnswers,
+      correctAnswers: correctAnswers,
+      finished: finished,
+    });
+
+    localStorage.setItem(progressKey, progress);
+  }
+
+  let savedProgress = JSON.parse(localStorage.getItem(progressKey));
+
+  if (savedProgress != null) {
+    currentQuestion = savedProgress.currentQuestion;
+    answerChecked = savedProgress.answerChecked;
+    shuffledQuestions[currentQuiz] = savedProgress.questions;
+    userAnswers = savedProgress.userAnswers;
+    correctAnswers = savedProgress.correctAnswers;
+    finished = savedProgress.finished;
+  } else {
+    saveProgress();
+  }
+
+  // عرض النتائج ومراجعة الإجابات
+  function showResults() {
+    questionContainer.innerHTML = "";
+
+    let resultContainer = document.createElement("section");
+    resultContainer.classList.add("result-container");
+    questionContainer.appendChild(resultContainer);
+
+    btnContainer.classList.add("centered");
+
+    let resultTitle = document.createElement("h2");
+    let scoreTitle = document.createElement("h3");
+
+    if (correctAnswers >= 6) {
+      resultTitle.innerHTML = `نجحت <i class="fa-solid fa-circle-check"></i>`;
+      resultTitle.style.setProperty("color", "#81C99A", "important");
+      scoreTitle.style.setProperty("color", "#B6E3C5", "important");
+    } else {
+      resultTitle.innerHTML = `فشلت <i class="fa-solid fa-circle-xmark"></i>`;
+      resultTitle.style.setProperty("color", "#F08B91", "important");
+      scoreTitle.style.setProperty("color", "#FFC1C4", "important");
+    }
+
+    resultContainer.appendChild(resultTitle);
+
+    scoreTitle.textContent = `درجتك هي ${correctAnswers} من ${shuffledQuestions[currentQuiz].length}`;
+    resultContainer.appendChild(scoreTitle);
+
+    // عنوان مراجعة الإجابات
+    let reviewTitle = document.createElement("h3");
+    reviewTitle.textContent = "مراجعة إجاباتك";
+    resultContainer.appendChild(reviewTitle);
+
+    // عرض الأسئلة وإجابات المستخدم
+    shuffledQuestions[currentQuiz].forEach(function (question, index) {
+      let reviewItem = document.createElement("section");
+      reviewItem.classList.add("review-item");
+
+      let questionTitle = document.createElement("h4");
+      questionTitle.textContent = `${index + 1}. ${question.question}`;
+
+      let userAnswer = document.createElement("p");
+      userAnswer.textContent = `إجابتك: ${userAnswers[index]}`;
+
+      let correctAnswer = document.createElement("p");
+      correctAnswer.textContent = `الإجابة الصحيحة: ${question.correctAnswer}`;
+
+      reviewItem.appendChild(questionTitle);
+      reviewItem.appendChild(userAnswer);
+
+      if (userAnswers[index] === question.correctAnswer) {
+        reviewItem.classList.add("answer-correct");
+      } else {
+        reviewItem.classList.add("answer-wrong");
+        reviewItem.appendChild(correctAnswer);
+      }
+
+      resultContainer.appendChild(reviewItem);
+    });
+
+    let btnBackClone = document.createElement("button");
+    btnBackClone.classList.add("back", "btn", "btn-primary");
+    btnBackClone.innerHTML = `<i class="fas fa-circle-arrow-up"></i>`;
+
+    window.addEventListener("scroll", function () {
+      if (scrollY >= 500) {
+        btnBackClone.classList.remove("hidden");
+      } else {
+        btnBackClone.classList.add("hidden");
+      }
+    });
+
+    btnBackClone.addEventListener("click", function () {
+      scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "smooth",
+      });
+    });
+
+    quiz.appendChild(btnBackClone);
+    btnBackClone.classList.toggle("hidden", scrollY < 500);
+
+    nxtbtn.classList.add("hidden");
+    checkbtn.classList.add("hidden");
+    restartBtn.classList.remove("hidden");
+    response.classList.add("response-hidden");
+
+    // حفظ أفضل نتيجة
+    let oldScore = localStorage.getItem(`quiz${currentQuiz}`);
+
+    if (oldScore === null || Number(oldScore) < correctAnswers) {
+      localStorage.setItem(`quiz${currentQuiz}`, correctAnswers);
+    }
+  }
+
+  checkbtn.addEventListener("click", function () {
+    if (answerChecked == false) {
+      let selectedAnswer = document.querySelector(
+        'input[name="answer"]:checked',
+      );
+
+      response.classList.remove("response-hidden");
+      response.classList.remove("response-correct", "response-wrong");
+
+      if (selectedAnswer == null) {
+        response.innerHTML = `تنبيه <i class="fa-solid fa-circle-exclamation"></i> لم يتم اختيار إجابة`;
+        response.classList.add("response-wrong");
+      } else if (
+        selectedAnswer.value ==
+        shuffledQuestions[currentQuiz][currentQuestion].correctAnswer
+      ) {
+        userAnswers[currentQuestion] = selectedAnswer.value;
+        response.innerHTML = `إجابتك صحيحة <i class="fa-solid fa-circle-check"></i>`;
+        response.classList.add("response-correct");
+        correctAnswers += 1;
+        answerChecked = true;
+      } else {
+        userAnswers[currentQuestion] = selectedAnswer.value;
+        response.innerHTML = `إجابتك خاطئة <i class="fa-solid fa-circle-xmark"></i>`;
+        response.classList.add("response-wrong");
+        answerChecked = true;
+      }
+
+      if (answerChecked) {
+        saveProgress();
+      }
+
+      if (response.parentElement == null) {
+        btnContainer.insertBefore(response, nxtbtn);
+      }
+    }
+  });
+
+  nxtbtn.addEventListener("click", function () {
+    if (answerChecked == false) {
+      response.innerHTML = `تنبيه <i class="fa-solid fa-circle-exclamation"></i> يجب تأكيد الإجابة أولًا`;
+
+      response.classList.remove("response-hidden");
+      response.classList.remove("response-correct", "response-wrong");
+      response.classList.add("response-wrong");
+
+      if (response.parentElement == null) {
+        btnContainer.insertBefore(response, nxtbtn);
+      }
+    } else {
+      if (currentQuestion < shuffledQuestions[currentQuiz].length - 1) {
+        currentQuestion++;
+        answerChecked = false;
+        saveProgress();
+        showQuestion();
+        btnContainer.classList.remove("centered");
+      } else {
+        finished = true;
+        saveProgress();
+        showResults();
+      }
+    }
+  });
+
+  restartBtn.addEventListener("click", function () {
+    localStorage.removeItem(progressKey);
+
+    currentQuestion = 0;
+    correctAnswers = 0;
+    answerChecked = false;
+    userAnswers = [];
+    finished = false;
+    shuffledQuestions = prepareQuiz();
+
+    nxtbtn.classList.remove("hidden");
+    checkbtn.classList.remove("hidden");
+    restartBtn.classList.add("hidden");
+
+    saveProgress();
+
+    showQuestion();
+    btnContainer.classList.remove("centered");
+  });
+
+  // استعادة حالة الاختبار عند فتح الصفحة
+  if (finished) {
+    showResults();
+  } else {
+    showQuestion();
+  }
+}
+
+if (storyCards) {
+  let storyLink = document.querySelectorAll(".storylink");
+
+  storyLink.forEach((link) => {
+    let storyNumber = Number(link.dataset.story);
+
+    if (storyNumber === 0) {
+      return;
+    }
+
+    let score = localStorage.getItem(`quiz${storyNumber - 1}`);
+
+    if (score == null || Number(score) < 6) {
+      link.outerHTML = `<span title="هذه الحكاية غير متاحة بعد؛ يُرجى اجتياز اختبار الحكاية السابقة لفتحها."><button class="btn btn-primary storylink" disabled>مقفل</button></span>`;
+    }
+  });
+}
