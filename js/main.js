@@ -1,6 +1,7 @@
 let quizContainer = document.querySelector("#quiz-container");
 let btnBack = document.querySelector(".back");
 let storyCards = document.querySelector(".storyCards");
+let story = document.querySelector(".story");
 
 let questions = [
   [
@@ -661,4 +662,23 @@ if (storyCards) {
       link.outerHTML = `<span title="هذه الحكاية غير متاحة بعد؛ يُرجى اجتياز اختبار الحكاية السابقة لفتحها."><button class="btn btn-primary storylink" disabled>مقفل</button></span>`;
     }
   });
+}
+
+if (story) {
+  function checkStory() {
+    let storyNumber = Number(story.dataset.quiz);
+    if (storyNumber === 0) {
+      return;
+    }
+
+    let score = localStorage.getItem(`quiz${storyNumber - 1}`);
+
+    if (score == null || Number(score) < 6) {
+      story.outerHTML = `<div class="error">
+        <h1>خطا <i class="fas fa-circle-xmark"></i></h1>
+        <p>لم تجتز اختبار القصة السابقة بعد</p>
+        </div>`;
+    }
+  }
+  checkStory();
 }

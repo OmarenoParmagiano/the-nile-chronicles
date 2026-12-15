@@ -78,7 +78,8 @@ body {
   --navtxtcolorhov: #fff154;
 }
 main,
-.card {
+.card,
+p {
   padding: 15px;
   color: var(--txtcolor) !important;
   transition: transform 0.3s ease;
@@ -118,8 +119,9 @@ h6,
 .card h3,
 .card h4,
 .card h5,
-.card h6 {
-  color: var(--titlecolor) !important;
+.card h6,
+footer p {
+  color: var(--titlecolor) !important;  
 }
 
 nav a,
@@ -365,4 +367,16 @@ button:disabled {
   bottom: 10px;
   padding: 5px;
   padding-bottom: 0;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  flex: 1;
+  flex-direction: column;
+  & h1 {
+    color: #f08b91 !important;
+  }
 }
