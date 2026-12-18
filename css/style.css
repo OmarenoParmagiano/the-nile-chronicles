@@ -168,6 +168,9 @@ nav.navbar,
     #1a202c 100%
   ) !important;
 }
+.dropdown-item {
+  background: transparent !important;
+}
 .dropdown-item:hover {
   background: transparent !important;
   & a {
@@ -379,4 +382,8 @@ button:disabled {
   & h1 {
     color: #f08b91 !important;
   }
+}
+
+.card-text {
+  flex: 1;
 }
