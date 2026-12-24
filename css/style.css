@@ -80,11 +80,13 @@ body {
 main,
 .card,
 p,
-li {
+li,
+.quiz-container li,
+.story p{
   padding: 15px;
   color: var(--txtcolor) !important;
   transition: transform 0.3s ease;
-  font-size: larger;
+  font-size: x-large !important;
 }
 
 main {
@@ -194,6 +196,11 @@ footer {
   align-items: center;
   justify-content: center;
   text-align: center;
+}
+
+footer p {
+  margin: 0;
+  font-family: "Reem Kufi" !important;
 }
 
 .btn-primary {
