@@ -1102,6 +1102,20 @@ if (quizContainer) {
     if (oldScore === null || Number(oldScore) < correctAnswers) {
       localStorage.setItem(`quiz${currentQuiz}`, correctAnswers);
     }
+
+    // زر الانتقال إلى الحكاية التالية
+    let nextStory = quiz.dataset.nextStory;
+    let bestScore = Number(localStorage.getItem(`quiz${currentQuiz}`));
+
+    if (nextStory && bestScore >= 6) {
+      let nextStoryBtn = document.createElement("a");
+
+      nextStoryBtn.href = nextStory;
+      nextStoryBtn.textContent = "انتقل إلى الحكاية التالية";
+      nextStoryBtn.classList.add("btn", "btn-primary", "mt-4");
+
+      resultContainer.appendChild(nextStoryBtn);
+    }
   }
 
   checkbtn.addEventListener("click", function () {
@@ -1231,4 +1245,22 @@ if (story) {
     }
   }
   checkStory();
+}
+// إظهار القواعد تلقائيًا عند أول زيارة للصفحة الرئيسية
+if (document.body.dataset.homepage === "true") {
+  let rulesModalElement = document.querySelector("#exampleModal");
+
+  if (rulesModalElement && localStorage.getItem("rulesShown") !== "true") {
+    let rulesModal = bootstrap.Modal.getOrCreateInstance(rulesModalElement);
+
+    rulesModal.show();
+
+    rulesModalElement.addEventListener(
+      "hidden.bs.modal",
+      function () {
+        localStorage.setItem("rulesShown", "true");
+      },
+      { once: true },
+    );
+  }
 }
