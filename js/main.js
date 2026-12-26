@@ -1111,7 +1111,15 @@ if (quizContainer) {
       let nextStoryBtn = document.createElement("a");
 
       nextStoryBtn.href = nextStory;
-      nextStoryBtn.textContent = "انتقل إلى الحكاية التالية";
+      if (
+        nextStory == "../../../islamic-era/beginning-of-new-era/index.html" ||
+        nextStory ==
+          "../../../modern-era/mystery-of-the-hidden-price/index.html"
+      ) {
+        nextStoryBtn.textContent = "انتقل إلى العصر التالي";
+      } else {
+        nextStoryBtn.textContent = "انتقل إلى الحكاية التالي";
+      }
       nextStoryBtn.classList.add("btn", "btn-primary", "mt-4");
 
       resultContainer.appendChild(nextStoryBtn);
