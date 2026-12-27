@@ -1378,3 +1378,34 @@ if (document.body.dataset.homepage === "true") {
     );
   }
 }
+
+let btnSE = document.querySelector("#btn-click-sound");
+
+document.addEventListener("click", function (event) {
+  let btn = event.target.closest("button, a, input[type='radio']");
+  if (!btn || !btnSE) return;
+
+  // تشغيل الصوت
+  btnSE.currentTime = 0;
+  let sound = btnSE.play();
+
+  // تأخير الانتقال في حالة الروابط
+  if (
+    btn.tagName === "A" &&
+    btn.href &&
+    btn.getAttribute("href") !== "#" &&
+    btn.target !== "_blank" &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey &&
+    !event.metaKey
+  ) {
+    event.preventDefault();
+
+    let destination = btn.href;
+
+    setTimeout(function () {
+      window.location.href = destination;
+    }, 300);
+  }
+});
