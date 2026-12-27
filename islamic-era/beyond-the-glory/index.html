@@ -142,7 +142,41 @@
         <a href="../index.html"
           >العصر اﻹسلامي <i class="fa-solid fa-mosque"></i></a
       ></span>
+      <div class="audio-player">
+        <audio class="story-audio">
+          <source
+            type="audio/mpeg"
+            src="../../media/audios/beyond-the-glory/story.mp3"
+          />
+        </audio>
 
+        <button class="btn play-audio" aria-label="تشغيل وإيقاف الصوت">
+          <i class="fas fa-play"></i>
+        </button>
+
+        <div class="audio-details">
+          <div class="audio-progress">
+            <div class="progress-track">
+              <div class="progress-fill"></div>
+              <div class="progress-thumb"></div>
+            </div>
+
+            <input
+              type="range"
+              value="0"
+              min="0"
+              max="100"
+              class="progress-bar"
+              aria-label="موضع الصوت"
+            />
+          </div>
+
+          <div class="audio-time">
+            <span class="current-time">00:00</span>
+            <span class="duration">00:00</span>
+          </div>
+        </div>
+      </div>
       <article class="story-content">
         <!-- البلوك 1: إعلان المسابقة -->
         <section class="story-block image-left">

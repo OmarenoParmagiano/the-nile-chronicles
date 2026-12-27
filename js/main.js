@@ -1269,6 +1269,96 @@ if (story) {
     }
   }
   checkStory();
+  let storyAudio = document.querySelector(".story-audio");
+  let storyPlayer = document.querySelector(".play-audio");
+  let progressBar = document.querySelector(".progress-bar");
+  let progressTrack = document.querySelector(".progress-track");
+  let currentTime = document.querySelector(".current-time");
+  let duration = document.querySelector(".duration");
+
+  let animationFrame;
+
+  function formatTime(time) {
+    if (!Number.isFinite(time)) return "00:00";
+
+    let minutes = Math.floor(time / 60);
+    let seconds = Math.floor(time % 60);
+
+    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  }
+
+  function updateProgress() {
+    if (!Number.isFinite(storyAudio.duration)) return;
+
+    let progressPercent = (storyAudio.currentTime / storyAudio.duration) * 100;
+
+    progressBar.value = progressPercent;
+
+    progressTrack.style.setProperty("--progress", `${progressPercent}%`);
+
+    currentTime.textContent = formatTime(storyAudio.currentTime);
+
+    if (!storyAudio.paused && !storyAudio.ended) {
+      animationFrame = requestAnimationFrame(updateProgress);
+    }
+  }
+
+  function playingCheck() {
+    if (storyPlayer.classList.contains("playing")) {
+      storyPlayer.innerHTML = `<i class="fa-solid fa-pause"></i>`;
+      storyAudio.play();
+    } else {
+      storyPlayer.innerHTML = `<i class="fa-solid fa-play"></i>`;
+      storyAudio.pause();
+    }
+  }
+
+  // Play / Pause
+  storyPlayer.addEventListener("click", function () {
+    storyPlayer.classList.toggle("playing");
+    playingCheck();
+  });
+
+  // Duration
+  storyAudio.addEventListener("loadedmetadata", function () {
+    duration.textContent = formatTime(storyAudio.duration);
+  });
+
+  storyAudio.addEventListener("durationchange", function () {
+    if (Number.isFinite(storyAudio.duration)) {
+      duration.textContent = formatTime(storyAudio.duration);
+    }
+  });
+
+  storyAudio.addEventListener("error", function () {
+    console.error("Audio Error:", storyAudio.error);
+  });
+  storyAudio.load();
+
+  storyAudio.addEventListener("play", function () {
+    cancelAnimationFrame(animationFrame);
+    updateProgress();
+  });
+
+  storyAudio.addEventListener("pause", function () {
+    cancelAnimationFrame(animationFrame);
+  });
+
+  storyAudio.addEventListener("ended", function () {
+    storyPlayer.classList.remove("playing");
+    storyPlayer.innerHTML = `<i class="fa-solid fa-play"></i>`;
+  });
+
+  // Seek
+  progressBar.addEventListener("input", function () {
+    if (!Number.isFinite(storyAudio.duration)) return;
+
+    storyAudio.currentTime = (progressBar.value / 100) * storyAudio.duration;
+
+    progressTrack.style.setProperty("--progress", `${progressBar.value}%`);
+
+    currentTime.textContent = formatTime(storyAudio.currentTime);
+  });
 }
 // إظهار القواعد تلقائيًا عند أول زيارة للصفحة الرئيسية
 if (document.body.dataset.homepage === "true") {

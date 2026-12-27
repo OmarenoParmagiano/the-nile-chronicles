@@ -156,7 +156,41 @@
           <i class="fa-solid fa-caret-up"></i>
         </a>
       </span>
+      <div class="audio-player">
+        <audio class="story-audio">
+          <source
+            type="audio/mpeg"
+            src="../../media/audios/mystery-of-the-peace-treaty/story.mp3"
+          />
+        </audio>
 
+        <button class="btn play-audio" aria-label="تشغيل وإيقاف الصوت">
+          <i class="fas fa-play"></i>
+        </button>
+
+        <div class="audio-details">
+          <div class="audio-progress">
+            <div class="progress-track">
+              <div class="progress-fill"></div>
+              <div class="progress-thumb"></div>
+            </div>
+
+            <input
+              type="range"
+              value="0"
+              min="0"
+              max="100"
+              class="progress-bar"
+              aria-label="موضع الصوت"
+            />
+          </div>
+
+          <div class="audio-time">
+            <span class="current-time">00:00</span>
+            <span class="duration">00:00</span>
+          </div>
+        </div>
+      </div>
       <article class="story-content">
         <!-- البلوك الأول: مشكلة آدم مع صديقه -->
         <section class="story-block image-left">
@@ -171,9 +205,10 @@
             <p class="story-desc">
               بعد أن أنجزنا المشروع، سلّمناه إلى أستاذ التاريخ، وكانت المفاجأة
               أنه منحنا العلامة الكاملة! لكن كانت هناك مشكلة ليست بالبسيطة؛ فقد
-              تخاصمت مع صديقي المفضل بسبب مزاحي الثقيل. فكنت تارةً أدفعه بعيدًا，
-              وتارةً أسكب عليه الماء، وتارةً أطلق عليه لقبًا يضايقه، حتى ضاق به الحال
-              وتشاجرنا، ورفع كلٌّ منا صوته أكثر من الآخر، وانتهى الأمر بخصامنا.
+              تخاصمت مع صديقي المفضل بسبب مزاحي الثقيل. فكنت تارةً أدفعه
+              بعيدًا， وتارةً أسكب عليه الماء، وتارةً أطلق عليه لقبًا يضايقه،
+              حتى ضاق به الحال وتشاجرنا، ورفع كلٌّ منا صوته أكثر من الآخر،
+              وانتهى الأمر بخصامنا.
             </p>
 
             <p class="story-desc">
@@ -181,9 +216,7 @@
               قائلًا:
             </p>
 
-            <p class="story-dialogue">
-              دفتر: «مالي أراك مهمومًا اليوم»
-            </p>
+            <p class="story-dialogue">دفتر: «مالي أراك مهمومًا اليوم»</p>
 
             <p class="story-desc">
               فحكيت له ما حدث تفصيلةً تفصيلة، فرد عليَّ قائلًا:
@@ -429,7 +462,8 @@
             </p>
 
             <p class="story-desc">
-              وامر الكاتب بان يكتب الشروط وبعد الانتهاء من كتابة الرساله سلمها للرسول وقال::
+              وامر الكاتب بان يكتب الشروط وبعد الانتهاء من كتابة الرساله سلمها
+              للرسول وقال::
             </p>
 
             <p class="story-dialogue">رمسيس: «أرسل شروطنا إليه.»</p>
