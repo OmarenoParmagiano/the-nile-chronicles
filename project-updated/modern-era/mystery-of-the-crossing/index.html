@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>دفاتر النيل | سر العبور</title>
+    <meta
+      name="description"
+      content="يشعر آدم أن جيله لن يحقق إنجازات تستحق الذكر، فيخوض مع والده ودفتر رحلة إلى حرب أكتوبر، ليكتشف أن لكل جيل تحدياته وفرصته في كتابة صفحات جديدة من التاريخ."
+    />
+    <link
+      rel="shortcut icon"
+      href="../../media/icon.webp"
+      type="image/x-icon"
+    />
+
+    <link rel="stylesheet" href="../../css/bootstrap.rtl.min.css" />
+    <link rel="stylesheet" href="../../css/style.css" />
+    <link rel="stylesheet" href="../../css/all.min.css" />
+  </head>
+  <body dir="rtl">
+    <header class="sticky-top">
+      <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="../../index.html"
+            >دفاتر النيل
+            <img
+              src="../../media/icon.webp"
+              alt="الشعار"
+              width="50"
+              height="50"
+          /></a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  aria-current="page"
+                  href="../../index.html"
+                  >الصفحة الرئيسية <i class="fa-solid fa-house"></i
+                ></a>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  العصور
+                </a>
+                <ul class="dropdown-menu">
+                  <li>
+                    <a
+                      class="dropdown-item"
+                      href="../../ancient-egyptians-era/index.html"
+                      >عصر القدماء المصريين <i class="fa-solid fa-caret-up"></i
+                    ></a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="../../islamic-era/index.html"
+                      >العصر اﻹسلامي <i class="fa-solid fa-caret-up"></i
+                    ></a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" href="../index.html">
+                      العصر الحديث
+                      <i class="fa-solid fa-landmark"></i>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="../../characters/index.html">أبطالنا</a>
+              </li>
+              <li class="nav-item">
+                <button
+                  class="nav-link"
+                  type="button"
+                  data-bs-toggle="modal"
+                  data-bs-target="#exampleModal"
+                >
+                  القواعد
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <div
+      class="modal fade"
+      dir="rtl"
+      id="exampleModal"
+      tabindex="-1"
+      aria-labelledby="exampleModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">القواعد:</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <ol type="I">
+              <li>اقرأ الحكاية بتمعّن.</li>
+              <li>بعد الانتهاء من القراءة، اضغط على زر «اختبر الآن».</li>
+              <li>أجب عن أسئلة الاختبار.</li>
+              <li>عليك الحصول على 6 درجات أو أكثر لاجتياز الاختبار.</li>
+              <li>
+                تظل الحكاية التالية مغلقة حتى تجتاز اختبار الحكاية السابقة.
+              </li>
+            </ol>
+            <h4 class="modal-ending">بالتوفيق!</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main class="story" data-quiz="8">
+      <h1>سر العبور <i class="fas fa-flag"></i></h1>
+      <span class="butter">
+        <a href="../../index.html"
+          >الصفحة الرئيسية <i class="fa-solid fa-house"></i
+        ></a>
+        <i class="fa-solid fa-angle-left"></i>
+        <a href="../index.html"
+          >العصر الحديث <i class="fa-solid fa-landmark"></i></a
+      ></span>
+      <div class="audio-player">
+        <audio class="story-audio">
+          <source
+            type="audio/mpeg"
+            src="../../media/audios/mystery-of-the-crossing/story.mp3"
+          />
+        </audio>
+
+        <button class="btn play-audio" aria-label="تشغيل وإيقاف الصوت">
+          <i class="fas fa-play"></i>
+        </button>
+
+        <div class="audio-details">
+          <div class="audio-progress">
+            <div class="progress-track">
+              <div class="progress-fill"></div>
+              <div class="progress-thumb"></div>
+            </div>
+
+            <input
+              type="range"
+              value="0"
+              min="0"
+              max="100"
+              class="progress-bar"
+              aria-label="موضع الصوت"
+            />
+          </div>
+
+          <div class="audio-time">
+            <span class="current-time">00:00</span>
+            <span class="duration">00:00</span>
+          </div>
+        </div>
+      </div>
+      <article class="story-content">
+        <!-- البلوك 1: آدم يتساءل عن إنجازات جيله -->
+        <section class="story-block image-left">
+          <figure class="story-image">
+            <img
+              src="../../media/stories/mystery-of-the-crossing/story-01.webp"
+              alt="آدم يجلس في غرفته ويفكر بحزن في إنجازات الأجيال السابقة"
+            />
+          </figure>
+          <div class="story-text">
+            <p class="story-desc">
+              كنت جالسًا في إجازتي الأسبوعية، أفكر في أمرٍ أحزنني واحرجني،
+              فسألني دفتر عن سبب حزني:
+            </p>
+            <p class="story-dialogue">دفتر: «مالي أراك مهمومًا بعض الشيء؟»</p>
+            <p class="story-dialogue">
+              آدم: «يادفتر لماذا كل الأجيال والعصور اللي فاتت عملت حاجات خلدتها
+              البشرية، لكن جيلنا ما عملش حاجة تُذكر، ويمكن نكون أقل قوةً وعلمًا
+              من الأجيال اللي قبلنا. فهل يا ترى إحنا، شباب الجيل ده، هنقدر نحقق
+              إنجازات تستحق إنها تتذكر؟»
+            </p>
+            <p class="story-dialogue">دفتر: «لكن يا آدم...»</p>
+            <p class="story-desc">وفجأة، دخل أبي الغرفة وقال:</p>
+            <p class="story-dialogue">الأب: «إزيك يا آدم؟ عامل إيه؟»</p>
+            <p class="story-dialogue">
+              آدم: «أنا كويس الحمد لله، إنت عامل إيه؟»
+            </p>
+          </div>
+        </section>
+
+        <!-- البلوك 2: الأب يكشف معرفته بدفتر -->
+        <section class="story-block image-right">
+          <figure class="story-image">
+            <img
+              src="../../media/stories/mystery-of-the-crossing/story-02.webp"
+              alt="والد آدم يسأل عن دفتر بينما يحاول آدم إخفاء سر الكتاب"
+            />
+          </figure>
+          <div class="story-text">
+            <p class="story-dialogue">
+              الأب: «الحمد لله، أمال فين كتاب دفاتر النيل؟»
+            </p>
+            <p class="story-desc">
+              توترت؛ لأنني ظننت أنه سيكتشف سر الكتاب، فأجبته مرتبكًا:
+            </p>
+            <p class="story-dialogue">آدم: «أنا مش عارف!»</p>
+            <p class="story-dialogue">
+              الأب: «يا دفتر، أنا عارف إنك موجود هنا وبتطير جنبي!»
+            </p>
+            <p class="story-desc">وقتها أظهر دفتر نفسه أمام أبي وقال ضاحكًا:</p>
+            <p class="story-dialogue">
+              دفتر: «ههههه! كشفتني! مرحبًا بصديقي القديم!»
+            </p>
+            <p class="story-desc">وتصافحا بحرارة، فتعجبت وسألتهما:</p>
+            <p class="story-dialogue">آدم: «ثانية واحدة! إنت تعرفه؟!»</p>
+          </div>
+        </section>
+
+        <!-- البلوك 3: آدم يكتشف سر دفتر وعلاقته بعائلته -->
+        <section class="story-block image-left">
+          <figure class="story-image">
+            <img
+              src="../../media/stories/mystery-of-the-crossing/story-03.webp"
+              alt="دفتر يتحدث مع والد آدم عن صداقتهما القديمة"
+            />
+          </figure>
+          <div class="story-text">
+            <p class="story-dialogue">
+              دفتر: «نعم، فقد كنت صديق جدك، وصديق جد أبيك أيضًا. نسيت أن أخبرك
+              أنني رفيق متوارث في هذه العائلة الكريمة!»
+            </p>
+            <p class="story-dialogue">
+              آدم: «طب ليه خبيت عليّا يا بابا إنه كتاب سحري؟»
+            </p>
+            <p class="story-dialogue">
+              الأب: «حبيت أسيبك تكتشفه بنفسك وتعيش التجربة زي ما أنا عشتها.»
+            </p>
+            <p class="story-desc">ثم التفت دفتر إلى أبي وقال:</p>
+            <p class="story-dialogue">
+              دفتر: «يا أبا آدم، إن ابنك يظن أن جيله لن يحقق شيئًا يُذكر!»
+            </p>
+            <p class="story-dialogue">الأب: «اتصرف أنت!»</p>
+            <p class="story-dialogue">دفتر: «بكل سرور!»</p>
+          </div>
+        </section>
+
+        <!-- البلوك 4: الوصول إلى سيناء عام 1973 -->
+        <section class="story-block image-right">
+          <figure class="story-image">
+            <img
+              src="../../media/stories/mystery-of-the-crossing/story-04.webp"
+              alt="آدم ووالده ودفتر يصلون إلى موقع عسكري في سيناء عام 1973"
+            />
+          </figure>
+          <div class="story-text">
+            <p class="story-desc">
+              وفجأة، فتح دفتر بوابة الزمن، وانتقلنا جميعًا عبر النفق حتى وصلنا
+              إلى أرض صحراوية. وما إن خرجنا حتى رأيت جنودًا مصريين يعملون بجوار
+              جدار ترابي ضخم، وسمعت أصواتًا وأوامر متبادلة في المكان.
+            </p>
+            <p class="story-desc">قال دفتر بفخر:</p>
+            <p class="story-dialogue">
+              دفتر: «نحن الآن في السادس من أكتوبر عام 1973، في شبه جزيرة سيناء،
+              التي كانت تحت الاحتلال الإسرائيلي منذ حرب عام 1967، في عهد الرئيس
+              محمد أنور السادات. إننا نشهد واحدة من أهم المحطات في تاريخ مصر
+              الحديث: حرب أكتوبر!»
+            </p>
+            <p class="story-dialogue">
+              الأب: «بعد حرب 1967، خاض الجيش المصري حرب الاستنزاف ضد القوات
+              الإسرائيلية، واستمرت حتى وقف إطلاق النار في أغسطس 1970. وبعد تولي
+              السادات الحكم، بدأت مصر الاستعداد لمعركة جديدة، هدفها استعادة
+              الأرض المحتلة.»
+            </p>
+          </div>
+        </section>
+
+        <!-- البلوك 5: استخدام اللغة النوبية في الاتصالات السرية -->
+        <section class="story-block image-left">
+          <figure class="story-image">
+            <img
+              src="../../media/stories/mystery-of-the-crossing/story-05.webp"
+              alt="جنود مصريون يتبادلون الرسائل العسكرية خلال حرب أكتوبر"
+            />
+          </figure>
+          <div class="story-text">
+            <p class="story-dialogue">
+              آدم: «طب إزاي قدرنا نتواصل مع بعض من غير ما العدو يفهم كلامنا؟»
+            </p>
+            <p class="story-dialogue">
+              الأب: «استخدمنا اللغة النوبية في بعض الاتصالات العسكرية السرية،
+              وكان صاحب اقتراح استخدامها هو الجندي النوبي أحمد إدريس. وده ساعد
+              في الحفاظ على سرية بعض الرسائل المتبادلة بين الجنود.»
+            </p>
+            <p class="story-dialogue">
+              دفتر: «ولم يكن التواصل وحده هو التحدي؛ فقد كان أمام قواتنا مانع
+              مائي وساتر ترابي ضخم، عُرف باسم خط بارليف، وكانت إسرائيل تعتمد
+              عليه في تحصين مواقعها على الضفة الشرقية للقناة.»
+            </p>
+          </div>
+        </section>
+
+        <!-- البلوك 6: فكرة مضخات المياه لتجاوز خط بارليف -->
+        <section class="story-block image-right">
+          <figure class="story-image">
+            <img
+              src="../../media/stories/mystery-of-the-crossing/story-06.webp"
+              alt="مضخات مياه يستخدمها الجنود المصريون لفتح ممرات في الساتر الترابي"
+            />
+          </figure>
+          <div class="story-text">
+            <p class="story-dialogue">
+              الأب: «لكن اللواء المهندس باقي زكي يوسف اقترح استخدام مضخات المياه
+              ذات الضغط العالي لتجريف الساتر الترابي وفتح ممرات فيه، بدلًا من
+              الاعتماد على وسائل أكثر صعوبة وتكلفة. وكانت الفكرة مثالًا رائعًا
+              على قدرة العقل المصري على إيجاد حلول للمشكلات الصعبة.»
+            </p>
+            <p class="story-dialogue">
+              آدم: «يعني بدل ما نستسلم لصعوبة المشكلة، دورنا على طريقة تانية
+              نقدر بيها نتغلب عليها؟»
+            </p>
+            <p class="story-dialogue">الأب: «بالضبط! وده اللي حصل بالفعل.»</p>
+          </div>
+        </section>
+
+        <!-- البلوك 7: عبور القوات المصرية للقناة -->
+        <section class="story-block image-left">
+          <figure class="story-image">
+            <img
+              src="../../media/stories/mystery-of-the-crossing/story-07.webp"
+              alt="الجنود المصريون يعبرون قناة السويس إلى الضفة الشرقية"
+            />
+          </figure>
+          <div class="story-text">
+            <p class="story-desc">
+              وبينما كنا نتحدث، رأيت الجنود المصريين يعبرون القناة ويتقدمون نحو
+              الضفة الشرقية، وبدأت أسمع أصوات الطائرات والمدفعية، وأدركت أنني
+              أشاهد حدثًا تاريخيًا عظيمًا أمام عيني.
+            </p>
+            <p class="story-dialogue">
+              دفتر: «ولم تكن مصر وحدها في هذه الحرب؛ فقد شاركت سوريا في القتال
+              على جبهة الجولان، كما قدمت دول عربية أخرى دعمًا عسكريًا
+              واقتصاديًا، واستخدمت الدول العربية النفط سلاحًا سياسيًا للضغط على
+              الدول الداعمة لإسرائيل.»
+            </p>
+          </div>
+        </section>
+
+        <!-- البلوك 8: التضامن العربي خلال الحرب -->
+        <section class="story-block image-right">
+          <figure class="story-image">
+            <img
+              src="../../media/stories/mystery-of-the-crossing/story-08.webp"
+              alt="مشهد يوضح التضامن العربي ودعم الدول العربية خلال حرب أكتوبر"
+            />
+          </figure>
+          <div class="story-text">
+            <p class="story-dialogue">آدم: «يعني الدول العربية وقفت معانا؟»</p>
+            <p class="story-dialogue">
+              الأب: «أيوه، فقد كان للتضامن العربي دور مهم في دعم الموقف المصري
+              والسوري خلال الحرب.»
+            </p>
+            <p class="story-desc">
+              واصلت متابعة الأحداث، ورأيت الجنود المصريين يرفعون العلم على
+              المواقع التي استعادوها، وشعرت بالفخر بما حققوه. لكنني أدركت أيضًا
+              أن الطريق لم يكن سهلًا، وأن الحرب شهدت معارك وتطورات صعبة، ولم
+              تنتهِ بمجرد عبور القناة.
+            </p>
+          </div>
+        </section>
+
+        <!-- البلوك 9: رفع العلم المصري ومتابعة تطورات الحرب -->
+        <section class="story-block image-left">
+          <figure class="story-image">
+            <img
+              src="../../media/stories/mystery-of-the-crossing/story-09.webp"
+              alt="آدم ووالده ودفتر يعودون إلى الحاضر عبر بوابة الزمن"
+            />
+          </figure>
+          <div class="story-text">
+            <p class="story-desc">
+              وبينما كنا نتابع ما يحدث، لاحظ أحد الجنود وجودنا، فخشينا أن ينكشف
+              أمرنا، فابتعدنا عن المكان واختبأنا حتى هدأت الأوضاع.
+            </p>
+            <p class="story-desc">
+              وبعد ذلك، طرقع دفتر أصابعه، فعُدنا إلى غرفتي.
+            </p>
+            <p class="story-dialogue">
+              دفتر: «والآن يا آدم، هل فهمت ما أردت أن أوضحه لك؟ ما زال التاريخ
+              يُكتب، فلكل جيل مدرسته الخاصة في كتابة صفحاته، ولكل عصر إنجازاته
+              وتحدياته.»
+            </p>
+          </div>
+        </section>
+
+        <!-- البلوك 10: آدم يفهم رسالة دفتر -->
+        <section class="story-block image-right">
+          <figure class="story-image">
+            <img
+              src="../../media/stories/mystery-of-the-crossing/story-10.webp"
+              alt="آدم يتحدث مع دفتر ووالده بعد العودة من رحلة حرب أكتوبر"
+            />
+          </figure>
+          <div class="story-text">
+            <p class="story-dialogue">
+              آدم: «أيوه، فهمتك. يمكن إحنا لسه ما عملناش إنجازات كبيرة نقدر
+              نشوفها دلوقتي، لكن ده مش معناه إننا مش هنقدر نعمل حاجة تستحق إنها
+              تتذكر.»
+            </p>
+            <p class="story-dialogue">
+              الأب: «بالضبط يا آدم. المهم إنك ما تقللش من قدراتك وقدرات جيلك،
+              وتفضل تتعلم وتحاول وتعمل اللي تقدر عليه.»
+            </p>
+          </div>
+        </section>
+
+        <!-- البلوك 11: مرور السنين ونمو آدم -->
+        <section class="story-block image-left">
+          <figure class="story-image">
+            <img
+              src="../../media/stories/mystery-of-the-crossing/story-11.webp"
+              alt="آدم بعد أن كبر وأصبح عالم آثار يستكشف المواقع التاريخية"
+            />
+          </figure>
+          <div class="story-text">
+            <p class="story-desc">
+              وبعد مرور السنين، خضت رحلات أكثر مع دفتر، وزرت عصورًا وأماكن
+              مختلفة، وتعلمت من أحداث وشخصيات كثيرة. كبرت وتخرجت في الجامعة،
+              وأصبحت عالم آثار مرموقًا، شغوفًا بالاستكشاف والتدقيق في التفاصيل،
+              والبحث عن أسرار الماضي، حتى في الأماكن التي يصعب الوصول إليها.
+            </p>
+          </div>
+        </section>
+
+        <!-- البلوك 12: آدم يوثق رحلاته ويكتب حكاياته -->
+        <section class="story-block image-right">
+          <figure class="story-image">
+            <img
+              src="../../media/stories/mystery-of-the-crossing/story-12.webp"
+              alt="آدم عالم الآثار يوثق رحلاته بكاميرته ويكتب مذكراته"
+            />
+          </figure>
+          <div class="story-text">
+            <p class="story-desc">
+              كنت أصطحب كاميرتي معي في رحلاتي، وأوثق ما أشاهده، وأكتب لكم الآن
+              عن مغامراتي ورحلاتي عبر هذه الروايات. وما زالت لدي حكايات كثيرة لم
+              أروها لكم بعد!
+            </p>
+          </div>
+        </section>
+
+        <!-- البلوك 13: تكوين أسرة آدم -->
+        <section class="story-block image-left">
+          <figure class="story-image">
+            <img
+              src="../../media/stories/mystery-of-the-crossing/story-13.webp"
+              alt="آدم مع زوجته وابنه في أجواء عائلية دافئة"
+            />
+          </figure>
+          <div class="story-text">
+            <p class="story-desc">
+              وتزوجت امرأة خلوقة، ورزقني الله ابنًا يشبهني كثيرًا، حتى إنني
+              أحيانًا أشعر أنه نسخة كربونية مني!
+            </p>
+          </div>
+        </section>
+
+        <!-- البلوك 14: آدم يورث دفتر لابنه -->
+        <section class="story-block image-right">
+          <figure class="story-image">
+            <img
+              src="../../media/stories/mystery-of-the-crossing/story-14.webp"
+              alt="آدم يقدم دفتر لابنه الذي اقترب من عامه الثالث عشر"
+            />
+          </figure>
+          <div class="story-text">
+            <p class="story-desc">
+              والآن، وقد اقترب ابني من عامه الثالث عشر، وهو العمر الذي بدأت فيه
+              رحلتي مع دفتر، قررت أن أهديه صديقي العزيز، دفتر.
+            </p>
+          </div>
+        </section>
+
+        <h2>النهاية</h2>
+
+        <section class="historical-notes" dir="rtl">
+          <h3>
+            ملاحظات تاريخية ودرامية
+            <i class="fa-solid fa-book-journal-whills"></i>
+            <i class="fa-solid fa-masks-theater"></i>
+          </h3>
+          <h4>
+            مواضع اختلاف أو تحتاج إلى تحقق تاريخي
+            <i class="fa-solid fa-book-journal-whills"></i>
+          </h4>
+          <ul>
+            <li>
+              تفاصيل استخدام اللغة النوبية في الاتصالات العسكرية خلال حرب
+              أكتوبر، ومدى انتشار استخدامها ونطاقها.
+            </li>
+            <li>
+              تفاصيل دور أحمد إدريس في اقتراح استخدام اللغة النوبية، والروايات
+              المتعلقة بتبني الاقتراح وتنفيذه.
+            </li>
+            <li>
+              تفاصيل اقتراح باقي زكي يوسف واستخدام مضخات المياه في فتح الثغرات
+              بالساتر الترابي.
+            </li>
+            <li>
+              طبيعة المشاركة والدعم العربيين خلال الحرب، ومدى تأثير استخدام
+              النفط سلاحًا سياسيًا.
+            </li>
+          </ul>
+          <h4>الإضافات الدرامية <i class="fa-solid fa-masks-theater"></i></h4>
+          <ul>
+            <li>
+              معرفة والد آدم بدفتر وصداقته القديمة معه، وكون دفتر رفيقًا
+              متوارثًا في العائلة.
+            </li>
+            <li>
+              انتقال آدم ووالده ودفتر إلى ساحة حرب أكتوبر ومشاهدتهم الأحداث من
+              قرب.
+            </li>
+            <li>
+              الحوارات مع الجنود، وملاحظة الجندي لهم واختباؤهم ثم عودتهم إلى
+              الحاضر.
+            </li>
+            <li>
+              المسار المستقبلي لآدم وتحوله إلى عالم آثار وزواجه وإنجابه وإهداؤه
+              دفتر لابنه.
+            </li>
+          </ul>
+        </section>
+      </article>
+
+      <a href="quiz/index.html" class="btn btn-primary">اختبر اﻵن</a>
+      <button class="btn btn-primary back">
+        <i class="fas fa-circle-arrow-up"></i>
+      </button>
+    </main>
+    <footer>
+      <div>
+        <h3>دفاتر النيل</h3>
+        <h4>رحلة تفاعلية عبر صفحات التاريخ المصري.</h4>
+        <hr />
+        <p>
+          دفاتر النيل <i class="fas fa-copyright"></i> 2026 - جميع الحقوق محفوظة
+        </p>
+      </div>
+    </footer>
+    <audio id="btn-click-sound" preload="auto">
+      <source src="../../media/audios/btn-sound-effect.mp3" type="audio/mpeg" />
+    </audio>
+    <script src="../../js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/main.js"></script>
+  </body>
+</html>
