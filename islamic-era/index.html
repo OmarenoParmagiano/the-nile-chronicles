@@ -142,6 +142,9 @@
         </div>
       </div>
     </div>
+    <audio loop id="music">
+      <source src="../media/musics/islamic-music.mp3" type="audio/mpeg" />
+    </audio>
 
     <main class="storyCards">
       <span class="butter">
@@ -155,7 +158,10 @@
         العصر اﻹسلامي
         <i class="fa-solid fa-mosque"></i>
       </h1>
-
+      <h3 class="play-music">
+        الموسيقى الخلفية
+        <button class="play-music-btn"><i class="fa-solid fa-play"></i></button>
+      </h3>
       <p>
         رافق آدم ودفتر في رحلة عبر تاريخ مصر الإسلامي، واكتشف قيم العدل
         والتسامح، وإسهامات ابن الهيثم في علم البصريات، وقصة صمود المماليك في عين
@@ -263,11 +269,9 @@
     </footer>
 
     <audio id="btn-click-sound" preload="auto">
-      <source
-        src="../media/audios/btn-sound-effect.mp3"
-        type="audio/mpeg"
-      />
+      <source src="../media/audios/btn-sound-effect.mp3" type="audio/mpeg" />
     </audio>
-    <script src="../js/bootstrap.bundle.min.js"></script>    <script src="../js/main.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
   </body>
 </html>

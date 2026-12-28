@@ -131,6 +131,9 @@
         </div>
       </div>
     </div>
+    <audio loop id="music">
+      <source src="../../media/musics/islamic-music.mp3" type="audio/mpeg" />
+    </audio>
 
     <main class="story" data-quiz="4">
       <h1>بداية عصر جديد <i class="fas fa-mosque"></i></h1>
@@ -142,7 +145,45 @@
         <a href="../index.html"
           >العصر اﻹسلامي <i class="fa-solid fa-mosque"></i></a
       ></span>
+      <h3 class="play-music">
+        الموسيقى الخلفية
+        <button class="play-music-btn"><i class="fa-solid fa-play"></i></button>
+      </h3>
+      <div class="audio-player">
+        <audio class="story-audio">
+          <source
+            type="audio/mpeg"
+            src="../../media/audios/beginning-of-new-era/story.mp3"
+          />
+        </audio>
 
+        <button class="btn play-audio" aria-label="تشغيل وإيقاف الصوت">
+          <i class="fas fa-play"></i>
+        </button>
+
+        <div class="audio-details">
+          <div class="audio-progress">
+            <div class="progress-track">
+              <div class="progress-fill"></div>
+              <div class="progress-thumb"></div>
+            </div>
+
+            <input
+              type="range"
+              value="0"
+              min="0"
+              max="100"
+              class="progress-bar"
+              aria-label="موضع الصوت"
+            />
+          </div>
+
+          <div class="audio-time">
+            <span class="current-time">00:00</span>
+            <span class="duration">00:00</span>
+          </div>
+        </div>
+      </div>
       <article class="story-content">
         <!-- البلوك 1: آدم يخبر دفتر بمسامحة صديقه -->
         <section class="story-block image-left">
@@ -502,23 +543,45 @@
         </section>
 
         <h2>النهاية</h2>
-      
-<section class="historical-notes" dir="rtl">
-  <h3>ملاحظات تاريخية ودرامية <i class="fa-solid fa-book-journal-whills"></i> <i class="fa-solid fa-masks-theater"></i></h3>
-  <h4>مواضع اختلاف أو تحتاج إلى تحقق تاريخي <i class="fa-solid fa-book-journal-whills"></i></h4>
-  <ul>
-    <li>التفاصيل الزمنية الدقيقة لفتح حصن بابليون وانتقال السيطرة على الإسكندرية، والتواريخ الواردة في الروايات المختلفة.</li>
-    <li>تفاصيل رواية شكوى القبطي من ابن عمرو بن العاص، ومدى ثبوت عناصرها كما وردت في القصة.</li>
-    <li>نسبة العبارة «مذ كم تعبّدتم الناس وقد ولدتهم أمهاتهم أحرارًا؟» إلى عمر بن الخطاب، وسياق ورودها في المصادر التاريخية.</li>
-  </ul>
-  <h4>الإضافات الدرامية <i class="fa-solid fa-masks-theater"></i></h4>
-  <ul>
-    <li>مشهد السباق بين ابن عمرو بن العاص والقبطي، وتفاصيل الضرب والشكوى ومجلس عمر كما صُوّرت.</li>
-    <li>الحوارات المباشرة بين آدم ودفتر والشخصيات التاريخية، ومشاهدة آدم للأحداث.</li>
-    <li>التفاصيل الحوارية المصاحبة لفتح مصر وتأسيس الفسطاط.</li>
-  </ul>
-</section>
-</article>
+
+        <section class="historical-notes" dir="rtl">
+          <h3>
+            ملاحظات تاريخية ودرامية
+            <i class="fa-solid fa-book-journal-whills"></i>
+            <i class="fa-solid fa-masks-theater"></i>
+          </h3>
+          <h4>
+            مواضع اختلاف أو تحتاج إلى تحقق تاريخي
+            <i class="fa-solid fa-book-journal-whills"></i>
+          </h4>
+          <ul>
+            <li>
+              التفاصيل الزمنية الدقيقة لفتح حصن بابليون وانتقال السيطرة على
+              الإسكندرية، والتواريخ الواردة في الروايات المختلفة.
+            </li>
+            <li>
+              تفاصيل رواية شكوى القبطي من ابن عمرو بن العاص، ومدى ثبوت عناصرها
+              كما وردت في القصة.
+            </li>
+            <li>
+              نسبة العبارة «مذ كم تعبّدتم الناس وقد ولدتهم أمهاتهم أحرارًا؟» إلى
+              عمر بن الخطاب، وسياق ورودها في المصادر التاريخية.
+            </li>
+          </ul>
+          <h4>الإضافات الدرامية <i class="fa-solid fa-masks-theater"></i></h4>
+          <ul>
+            <li>
+              مشهد السباق بين ابن عمرو بن العاص والقبطي، وتفاصيل الضرب والشكوى
+              ومجلس عمر كما صُوّرت.
+            </li>
+            <li>
+              الحوارات المباشرة بين آدم ودفتر والشخصيات التاريخية، ومشاهدة آدم
+              للأحداث.
+            </li>
+            <li>التفاصيل الحوارية المصاحبة لفتح مصر وتأسيس الفسطاط.</li>
+          </ul>
+        </section>
+      </article>
 
       <a href="quiz/index.html" class="btn btn-primary">اختبر اﻵن</a>
       <button class="btn btn-primary back">
@@ -536,10 +599,7 @@
       </div>
     </footer>
     <audio id="btn-click-sound" preload="auto">
-      <source
-        src="../../media/audios/btn-sound-effect.mp3"
-        type="audio/mpeg"
-      />
+      <source src="../../media/audios/btn-sound-effect.mp3" type="audio/mpeg" />
     </audio>
     <script src="../../js/bootstrap.bundle.min.js"></script>
     <script src="../../js/main.js"></script>

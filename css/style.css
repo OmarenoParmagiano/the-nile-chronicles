@@ -68,6 +68,7 @@ body {
   gap: 10px;
   min-height: 100svh;
   position: relative;
+  z-index: -1;
 }
 :root {
   --txtcolor: #f7fafc;
@@ -128,7 +129,6 @@ h6,
 footer p {
   color: var(--titlecolor) !important;
 }
-
 nav a,
 footer,
 nav button {
@@ -144,8 +144,7 @@ nav button:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
-  gap: 15px;
-  margin-top: 15px;
+  gap: 30px;
 }
 
 .card {
@@ -542,4 +541,38 @@ button:disabled {
   padding: 5px 0;
   color: var(--txtcolor) !important;
   font-size: large !important;
+}
+
+.storyCards,
+.eras,
+.characterCards {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  & h2,
+  & h3,
+  & h4 {
+    margin: 30px;
+    margin-right: 0;
+  }
+}
+
+.play-music {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.play-music-btn {
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  background-color: #d6bc52;
+  color: #1b273f !important;
+  border: none;
+    &:hover {
+    background-color: #1b273f;
+    color: #d6bc52 !important;
+  }
 }

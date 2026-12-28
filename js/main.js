@@ -1409,3 +1409,16 @@ document.addEventListener("click", function (event) {
     }, 300);
   }
 });
+
+let music = document.querySelector("#music");
+let musicBtn = document.querySelector(".play-music-btn");
+
+musicBtn.addEventListener("click", function () {
+  if (music.paused) {
+    music.play();
+    musicBtn.innerHTML = `<i class="fa-solid fa-pause"></i>`;
+  } else {
+    music.pause();
+    musicBtn.innerHTML = `<i class="fa-solid fa-play"></i>`;
+  }
+});

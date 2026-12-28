@@ -142,6 +142,9 @@
         </div>
       </div>
     </div>
+    <audio loop id="music">
+      <source src="../media/musics/modern-music.mp3" type="audio/mpeg" />
+    </audio>
 
     <main class="storyCards">
       <span class="butter">
@@ -155,7 +158,10 @@
         العصر الحديث
         <i class="fa-solid fa-landmark"></i>
       </h1>
-
+      <h3 class="play-music">
+        الموسيقى الخلفية
+        <button class="play-music-btn"><i class="fa-solid fa-play"></i></button>
+      </h3>
       <p>
         اكتشف مع آدم ودفتر محطات بارزة من تاريخ مصر الحديث، من حفر قناة السويس
         وجهود عمالها إلى حرب أكتوبر، وتعرّف على قيمة المسؤولية وقدرة كل جيل على
@@ -233,11 +239,9 @@
     </footer>
 
     <audio id="btn-click-sound" preload="auto">
-      <source
-        src="../media/audios/btn-sound-effect.mp3"
-        type="audio/mpeg"
-      />
+      <source src="../media/audios/btn-sound-effect.mp3" type="audio/mpeg" />
     </audio>
-    <script src="../js/bootstrap.bundle.min.js"></script>    <script src="../js/main.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
   </body>
 </html>
